@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Робототехнічна лабораторія — Облік наборів</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="head">
+      <div>
+        <p class="eyebrow">ФІТІС ЧДТУ / Лабораторія №214</p>
+        <h1>Облік робототехнічних наборів</h1>
+      </div>
+      <button id="logout" type="button" class="btn-outline" hidden>Вийти</button>
+    </header>
+
+    <p id="message" class="status-msg" role="status" aria-live="polite"></p>
+
+    <form id="login" class="card-panel">
+      <h2>Вхід до кабінету</h2>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required placeholder="student@chdtu.edu.ua" />
+      </div>
+      <div class="field">
+        <label for="password">Пароль (від 12 символів)</label>
+        <input id="password" name="password" type="password" minlength="12" maxlength="128" required />
+      </div>
+      <div class="actions">
+        <button type="submit" class="btn-primary">Увійти</button>
+        <button type="button" id="register" class="btn-outline">Реєстрація</button>
+      </div>
+    </form>
+
+    <section id="cabinet" hidden>
+      <div class="stats" id="stats" aria-label="Статистика наявності"></div>
+
+      <form id="kit-form" class="card-panel">
+        <h2 id="form-title">Додати набір</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label for="kit-name">Назва набору</label>
+            <input id="kit-name" name="name" minlength="3" maxlength="120" required />
+          </div>
+          <div class="field">
+            <label for="kit-platform">Платформа</label>
+            <input id="kit-platform" name="platform" minlength="2" maxlength="60" required placeholder="Arduino, ESP32, STM32..." />
+          </div>
+          <div class="field">
+            <label for="kit-qty">Кількість (0–500)</label>
+            <input id="kit-qty" name="quantity" type="number" min="0" max="500" value="1" required />
+          </div>
+          <div class="field">
+            <label for="kit-avail">Наявність</label>
+            <select id="kit-avail" name="availability">
+              <option value="in_stock">В наявності</option>
+              <option value="reserved">Зарезервовано</option>
+              <option value="out_of_stock">Немає в наявності</option>
+            </select>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn-primary">Зберегти</button>
+          <button type="button" id="cancel" class="btn-outline">Скасувати</button>
+        </div>
+      </form>
+
+      <div class="toolbar">
+        <div class="field">
+          <label for="search">Пошук за назвою або платформою</label>
+          <input id="search" type="search" placeholder="Наприклад, ESP32 або Starter..." />
+        </div>
+        <div class="field">
+          <label for="filter">Фільтр за наявністю</label>
+          <select id="filter">
+            <option value="">Усі статуси</option>
+            <option value="in_stock">В наявності</option>
+            <option value="reserved">Зарезервовано</option>
+            <option value="out_of_stock">Немає в наявності</option>
+          </select>
+        </div>
+      </div>
+
+      <ul id="items" class="kit-list"></ul>
+    </section>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
